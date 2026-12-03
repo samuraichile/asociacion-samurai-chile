@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Asociación Deportiva Regional Samurai Chile - Karate Do. Formación, disciplina, tradición y competencia.">
+  <title>Samurai Chile | Karate Do</title>
+  <style>
+    :root {
+      --red:#c8102e; --red-dark:#8f0b20; --black:#101010; --ink:#202020;
+      --white:#fff; --cream:#f6f4f0; --gold:#d6a62e; --muted:#6d6d6d;
+      --shadow:0 16px 40px rgba(0,0,0,.14); --radius:18px; --max:1180px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    img{max-width:100%;display:block} a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topline{height:5px;background:linear-gradient(90deg,var(--red) 0 48%,var(--gold) 48% 53%,var(--black) 53%)}
+    header{position:sticky;top:0;z-index:50;background:rgba(16,16,16,.96);backdrop-filter:blur(12px);box-shadow:0 5px 22px #0002}
+    .navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:12px;color:white;font-weight:900;letter-spacing:.04em;line-height:1.15}
+    .brand img{width:54px;height:54px;object-fit:contain;background:white;border-radius:50%;padding:3px}
+    .brand small{display:block;color:var(--gold);font-size:.68rem;letter-spacing:.16em;margin-top:4px}
+    nav{display:flex;align-items:center;gap:20px}
+    nav a{font-size:.88rem;color:#eee;font-weight:700;transition:.2s}
+    nav a:hover{color:var(--gold)}
+    .menu-toggle{display:none;background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:9px;padding:8px 12px}
+    .hero{position:relative;min-height:650px;display:flex;align-items:center;color:#fff;overflow:hidden;background:#161616}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.64) 52%,rgba(0,0,0,.35)),url("fotos/grupo-dojo.jpg") center/cover no-repeat;transform:scale(1.02)}
+    .hero::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:linear-gradient(90deg,var(--red) 0 65%,var(--gold) 65%)}
+    .hero-content{position:relative;z-index:1;padding:95px 0 115px;max-width:790px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:.2em;font-size:.78rem}
+    .eyebrow:before{content:"";width:34px;height:2px;background:var(--gold)}
+    h1{font-size:clamp(2.7rem,7vw,5.8rem);line-height:.98;letter-spacing:-.045em;margin:22px 0;font-weight:950;text-transform:uppercase}
+    h1 span{color:var(--red)}
+    .hero p{font-size:clamp(1.05rem,2vw,1.25rem);color:#e7e7e7;max-width:650px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;padding:13px 22px;border-radius:999px;font-weight:900;border:2px solid transparent;transition:.2s}
+    .btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark);transform:translateY(-2px)}
+    .btn-outline{border-color:#fff;color:#fff}.btn-outline:hover{background:#fff;color:var(--black)}
+    section{padding:88px 0}
+    .section-head{max-width:720px;margin-bottom:38px}
+    .section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+    .kicker{color:var(--red);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem}
+    h2{font-size:clamp(2rem,4vw,3.15rem);line-height:1.08;margin:10px 0 14px;color:var(--black);letter-spacing:-.035em}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+    .about-photo{min-height:390px;border-radius:var(--radius);background:linear-gradient(140deg,#2228,#0005),url("fotos/entrenamiento.jpg") center/cover;box-shadow:var(--shadow);position:relative}
+    .about-photo:after{content:"空手道";position:absolute;right:22px;bottom:8px;color:#ffffffa8;font-size:4rem;font-weight:900}
+    .values{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
+    .value{padding:17px;border-left:4px solid var(--gold);background:var(--cream);border-radius:0 12px 12px 0;font-weight:800}
+    .dark-section{background:var(--black);color:#fff}
+    .dark-section h2{color:#fff}.dark-section .section-head p{color:#c4c4c4}
+    .people-grid,.student-grid,.event-grid,.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .person-card,.student-card,.event-card,.result-card{background:#fff;color:var(--ink);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .person-card img{width:100%;height:290px;object-fit:cover;background:#ddd}
+    .person-info{padding:20px}.person-info h3,.student-info h3{margin:0 0 5px;font-size:1.15rem}
+    .dan{display:inline-block;background:var(--black);color:var(--gold);font-weight:900;border-radius:30px;padding:5px 12px;font-size:.78rem;margin:4px 0 10px}
+    .person-info p{margin:0;color:var(--muted);font-size:.92rem}
+    .affiliations{background:var(--cream);padding:42px 0;border-bottom:1px solid #e7e2d9}
+    .affiliation-row{display:flex;align-items:center;justify-content:center;gap:clamp(28px,8vw,100px);flex-wrap:wrap}
+    .affiliation-title{text-align:center;text-transform:uppercase;letter-spacing:.15em;font-size:.76rem;font-weight:900;color:var(--red);margin:0 0 25px}
+    .affiliation{display:flex;align-items:center;gap:14px;max-width:340px;font-weight:800}
+    .affiliation img{width:82px;height:82px;object-fit:contain;background:#fff;border-radius:12px;padding:7px}
+    .affiliation span{font-size:.92rem;line-height:1.25}
+    .students-section{background:#f7f7f7}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}
+    .filter{border:1px solid #d4d4d4;background:#fff;padding:9px 16px;border-radius:30px;font-weight:800;color:#444}
+    .filter.active,.filter:hover{background:var(--black);color:#fff;border-color:var(--black)}
+    .belt-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1px solid #999;vertical-align:-1px}
+    .student-card{transition:.2s}.student-card:hover{transform:translateY(-5px)}
+    .student-card img{height:235px;width:100%;object-fit:cover;background:#ddd}
+    .student-info{padding:17px}.student-info p{margin:0;color:var(--muted);font-size:.88rem}
+    .belt-label{display:inline-block;margin-top:9px;border-radius:20px;padding:4px 10px;font-size:.75rem;font-weight:900;text-transform:uppercase;background:#eee}
+    .event-card,.result-card{padding:24px;border-top:5px solid var(--red)}
+    .event-date{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:900}
+    .event-card h3,.result-card h3{margin:8px 0;font-size:1.22rem}
+    .event-card p,.result-card p{color:var(--muted);margin:6px 0}
+    .event-meta{font-size:.88rem;font-weight:700}
+    .medals{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+    .medal{padding:6px 10px;border-radius:8px;font-size:.78rem;font-weight:900;background:#f3eee0}
+    .gold{color:#946600}.silver{color:#626262}.bronze{color:#8c4a22}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .gallery button{padding:0;border:0;background:#ddd;border-radius:13px;overflow:hidden;aspect-ratio:1.2;position:relative}
+    .gallery img{width:100%;height:100%;object-fit:cover;transition:.35s}
+    .gallery button:hover img{transform:scale(1.08)}
+    .gallery button:after{content:"＋";position:absolute;inset:0;display:grid;place-items:center;background:#0000;color:#fff;font-size:2.4rem;opacity:0;transition:.2s}
+    .gallery button:hover:after{opacity:1;background:#0005}
+    .contact{background:linear-gradient(135deg,#171717,#292929);color:#fff}
+    .contact h2{color:#fff}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+    .contact-card{padding:28px;border:1px solid #ffffff24;border-radius:var(--radius);background:#ffffff09}
+    .contact-card h3{margin-top:0;color:var(--gold)}
+    .contact-card p{color:#ddd}.contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .contact .btn-outline{border-color:#ffffff66}
+    footer{background:#080808;color:#aaa;text-align:center;padding:25px 15px;font-size:.85rem}
+    footer strong{color:#fff}
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;z-index:100;padding:25px}
+    .lightbox.open{display:flex}.lightbox img{max-width:min(100%,1100px);max-height:85vh;object-fit:contain;border-radius:10px}
+    .lightbox-close{position:absolute;top:18px;right:22px;background:transparent;border:0;color:#fff;font-size:2.5rem}
+    .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px;background:#fff;border-radius:12px}
+    @media(max-width:900px){nav{gap:12px}nav a{font-size:.78rem}.people-grid,.student-grid,.event-grid,.results-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){
+      .container{width:min(100% - 30px,var(--max))}.navbar{min-height:68px}.brand img{width:46px;height:46px}.brand{font-size:.83rem}
+      .menu-toggle{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#111;padding:15px 22px 22px;flex-direction:column;align-items:stretch;gap:0}
+      nav.open{display:flex}nav a{padding:11px 0;border-bottom:1px solid #ffffff18;font-size:.95rem}
+      .hero{min-height:590px}.hero-content{padding:75px 0 95px}section{padding:66px 0}
+      .about-grid,.contact-grid{grid-template-columns:1fr}.about-photo{min-height:280px}
+      .people-grid,.student-grid,.event-grid,.results-grid{grid-template-columns:1fr 1fr;gap:13px}
+      .person-card img{height:220px}.student-card img{height:175px}.person-info,.student-info{padding:14px}
+      .gallery{grid-template-columns:repeat(2,1fr)}.values{grid-template-columns:1fr 1fr}
+      .affiliation-row{gap:24px}.affiliation{max-width:100%;width:100%;justify-content:center}
+    }
+    @media(max-width:420px){.people-grid,.student-grid,.event-grid,.results-grid{grid-template-columns:1fr}.student-card img{height:250px}.values{grid-template-columns:1fr}.hero-actions .btn{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#inicio" aria-label="Samurai Chile, inicio">
+        <img src="logo-samurai.png" alt="Logo Samurai Chile" onerror="this.style.display='none'">
+        <span>ASOCIACIÓN DEPORTIVA REGIONAL<small>SAMURAI CHILE · KARATE DO</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
+      <nav id="mainNav">
+        <a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#dan">Cinturones negros</a>
+        <a href="#kyu">Alumnos Kyu</a><a href="#competencias">Competencias</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <div class="eyebrow">Tradición · Disciplina · Superación</div>
+        <h1>El camino<br>del <span>Karate Do</span></h1>
+        <p>Asociación Deportiva Regional Samurai Chile. Disciplina, respeto y superación. ¡El samurai aguanta! Formamos personas a través del karate, fortaleciendo el carácter y el espíritu deportivo.</p>
+        <div class="hero-actions"><a class="btn btn-red" href="#competencias">Ver competencias</a><a class="btn btn-outline" href="#contacto">Contáctanos</a></div>
+      </div>
+    </section>
+
+    <section class="affiliations" aria-label="Afiliaciones oficiales">
+      <div class="container">
+        <p class="affiliation-title">Afiliaciones oficiales</p>
+        <div class="affiliation-row">
+          <div class="affiliation"><img src="logo-jks.png" alt="Logo JKS" onerror="this.style.opacity='.15'"><span>JKS<br><small>Japan Karate Shoto Federation</small></span></div>
+          <div class="affiliation"><img src="logo-federacion.png" alt="Logo Federación Deportiva Nacional de Karate de Chile" onerror="this.style.opacity='.15'"><span>Federación Deportiva Nacional<br>de Karate de Chile</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="container about-grid">
+        <div>
+          <div class="section-head"><div class="kicker">Nuestra escuela</div><h2>Karate como camino de vida</h2>
+            <p>Somos una comunidad deportiva dedicada a la enseñanza y difusión del Karate Do, promoviendo el desarrollo integral de niños, jóvenes y adultos mediante una formación técnica y valórica.</p>
+          </div>
+          <p>Nuestra línea técnica se desarrolla bajo los principios del karate Shotokan y la orientación de JKS (Japan Karate Shoto Federation), respetando la tradición, el aprendizaje progresivo y el perfeccionamiento constante.</p>
+          <div class="values"><div class="value">Respeto y cortesía</div><div class="value">Disciplina y constancia</div><div class="value">Humildad y autocontrol</div><div class="value">Superación personal</div></div>
+        </div>
+        <div class="about-photo" role="img" aria-label="Fotografía de entrenamiento en el dojo"></div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="dan">
+      <div class="container">
+        <div class="section-head center"><div class="kicker">Equipo técnico</div><h2>Cinturones negros · Dan</h2><p>Instructores y sempais que guían el proceso formativo y deportivo de nuestra comunidad.</p></div>
+        <div class="people-grid" id="danGrid"></div>
+      </div>
+    </section>
+
+    <section class="students-section" id="kyu">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Comunidad Samurai</div><h2>Nuestros alumnos · Grados Kyu</h2><p>Selecciona un cinturón para visualizar a los alumnos que actualmente pertenecen a ese grado.</p></div>
+        <div class="filters" id="beltFilters" aria-label="Filtrar alumnos por cinturón"></div>
+        <div class="student-grid" id="studentGrid"></div>
+      </div>
+    </section>
+
+    <section id="competencias">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Camino deportivo</div><h2>Competencias y resultados</h2><p>Calendario de próximos desafíos y registro de los logros obtenidos por nuestros deportistas.</p></div>
+        <h3>Próximos torneos</h3><div class="event-grid" id="eventsGrid"></div>
+        <h3 style="margin-top:55px">Resultados obtenidos</h3><div class="results-grid" id="resultsGrid"></div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="galeria">
+      <div class="container">
+        <div class="section-head center"><div class="kicker">Momentos Samurai</div><h2>Galería de fotografías</h2><p>Entrenamientos, exámenes de grado, encuentros y competencias.</p></div>
+        <div class="gallery" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Ven a entrenar</div><h2>Contacto y ubicación</h2><p>Escríbenos para conocer los horarios, consultar por clases o coordinar una clase de prueba.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card"><h3>Encuéntranos</h3><p><strong>Dojo:</strong> Altiplano 1830</p>
+            <p><strong>Horarios de entrenamiento:</strong></p>
+            <p><strong>Senpai Lorena Paredes</strong><br>Lunes, miércoles y viernes · 17:00 a 18:30<br>Edades: 8 a 17 años</p>
+            <p><strong>Senpai Marcela García</strong><br>Lunes, miércoles y viernes · 17:00 a 18:30<br>Edades: 10 a 17 años</p>
+            <p><strong>Sensei Mauricio Mendoza</strong><br>Lunes, miércoles y viernes · 17:00 a 18:30<br>Edades: 15 años en adelante</p></div>
+          <div class="contact-card"><h3>Conversemos</h3><p>Estamos disponibles para orientar a nuevos alumnos y sus familias sobre nuestro programa formativo y deportivo.</p>
+            <div class="contact-links"><a class="btn btn-red" id="whatsappLink" href="https://wa.me/56900000000" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-outline" id="instagramLink" href="#" target="_blank" rel="noopener">Instagram</a><a class="btn btn-outline" id="facebookLink" href="#" target="_blank" rel="noopener">Facebook</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><strong>Asociación Deportiva Regional Samurai Chile · Karate Do</strong><br>Tradición, disciplina y espíritu de superación. <span id="year"></span></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">×</button><img id="lightboxImage" src="" alt="Fotografía ampliada">
+  </div>
+
+  <script>
+    /* ==========================================================
+       PANEL DE EDICIÓN RÁPIDA
+       Edita los datos de estas listas. No necesitas modificar
+       el HTML ni el diseño para agregar, quitar o actualizar fichas.
+       Las rutas de fotografías se escriben desde la carpeta raíz.
+       ========================================================== */
+
+    // --- AQUÍ AGREGAS O CAMBIAS CINTURONES NEGROS (DAN) ---
+    const cinturonesNegros = [
+      { nombre: "Nombre del instructor", grado: "3er Dan", reseña: "Instructor principal. Trayectoria y formación en Karate Do.", foto: "fotos/instructor-principal.jpg" },
+      { nombre: "Nombre del sempai", grado: "2do Dan", reseña: "Instructor y apoyo técnico en el proceso formativo.", foto: "fotos/sempai-01.jpg" },
+      { nombre: "Nombre del sempai", grado: "1er Dan", reseña: "Acompaña a los alumnos en su desarrollo técnico y personal.", foto: "fotos/sempai-02.jpg" }
+    ];
+
+    // --- AQUÍ AGREGAS O CAMBIAS ALUMNOS KYU ---
+    // Para ascender a un alumno, cambia SOLO su cinturón (ej. "amarillo" por "naranjo")
+    // y actualiza la ruta de su fotografía. Usa estos nombres exactos:
+    // "amarillo", "naranjo", "rojo", "verde", "azul", "cafe".
+    const alumnosKyu = [
+      { nombre: "Nombre del alumno 1", cinturón: "amarillo", grado: "8vo Kyu", foto: "fotos/alumno-01.jpg" },
+      { nombre: "Nombre del alumno 2", cinturón: "naranjo", grado: "7mo Kyu", foto: "fotos/alumno-02.jpg" },
+      { nombre: "Nombre del alumno 3", cinturón: "rojo", grado: "6to Kyu", foto: "fotos/alumno-03.jpg" },
+      { nombre: "Nombre del alumno 4", cinturón: "verde", grado: "5to Kyu", foto: "fotos/alumno-04.jpg" },
+      { nombre: "Nombre del alumno 5", cinturón: "azul", grado: "4to Kyu", foto: "fotos/alumno-05.jpg" },
+      { nombre: "Nombre del alumno 6", cinturón: "cafe", grado: "3er Kyu", foto: "fotos/alumno-06.jpg" }
+    ];
+
+    // --- AQUÍ AGREGAS O CAMBIAS LOS PRÓXIMOS TORNEOS ---
+    const proximosTorneos = [
+      { fecha: "Por confirmar", nombre: "Nombre del campeonato", lugar: "Ciudad / recinto", categoria: "Kata y Kumite", detalle: "Competencia preparatoria" },
+      { fecha: "Por confirmar", nombre: "Torneo regional", lugar: "Región Metropolitana", categoria: "Todas las categorías", detalle: "Fecha sujeta a confirmación" }
+    ];
+
+    // --- AQUÍ AGREGAS O CAMBIAS LOS RESULTADOS DE TORNEOS ---
+    // Escribe la cantidad de medallas ganadas y los nombres de deportistas destacados.
+    const resultadosTorneos = [
+      { evento: "Nombre del campeonato", fecha: "Año / fecha", oro: 0, plata: 0, bronce: 0, destacados: "Nombre de los competidores destacados." },
+      { evento: "Campeonato regional", fecha: "Año / fecha", oro: 0, plata: 0, bronce: 0, destacados: "Agregar nombres de deportistas." }
+    ];
+
+    // --- AQUÍ AGREGAS O CAMBIAS FOTOS DE LA GALERÍA ---
+    // Puedes agregar tantas fotografías como quieras.
+    const fotosGaleria = [
+      { archivo: "fotos/grupo-dojo.jpg", descripcion: "Equipo Samurai" },
+      { archivo: "fotos/entrenamiento.jpg", descripcion: "Entrenamiento" },
+      { archivo: "fotos/examen-grado.jpg", descripcion: "Examen de grado" },
+      { archivo: "fotos/torneo-01.jpg", descripcion: "Competencia" },
+      { archivo: "fotos/torneo-02.jpg", descripcion: "Equipo en campeonato" },
+      { archivo: "fotos/tecnica.jpg", descripcion: "Práctica técnica" },
+      { archivo: "fotos/kumite.jpg", descripcion: "Entrenamiento de kumite" },
+      { archivo: "fotos/kata.jpg", descripcion: "Práctica de kata" }
+    ];
+
+    // --- DATOS DE CONTACTO: ACTUALIZA AQUÍ SI CAMBIAN ---
+    const contacto = {
+      whatsapp: "56973069278", // Código país + número, sin + ni espacios. Chile: 56 + 9 + número.
+      instagram: "https://www.instagram.com/asociacionsamuraichileoficial/", // Instagram oficial de la escuela.
+      facebook: "https://www.facebook.com/search/top/?q=asociacion%20samurai" // Búsqueda del nombre indicado; reemplaza por la URL directa de la página si la tienes.
+    };
+
+    // No es necesario editar desde aquí hacia abajo.
+    const cinturones = [
+      { id: "amarillo", nombre: "Amarillo", color: "#f3d21b" },
+      { id: "naranjo", nombre: "Naranjo", color: "#f07820" },
+      { id: "rojo", nombre: "Rojo", color: "#d51d32" },
+      { id: "verde", nombre: "Verde", color: "#25834a" },
+      { id: "azul", nombre: "Azul", color: "#2475bd" },
+      { id: "cafe", nombre: "Café", color: "#795035" }
+    ];
+
+    const danGrid = document.getElementById("danGrid");
+    cinturonesNegros.forEach(p => {
+      danGrid.insertAdjacentHTML("beforeend", `
+        <article class="person-card">
+          <img src="${p.foto}" alt="${p.nombre}" loading="lazy" onerror="this.src='fotos/sin-foto.jpg'">
+          <div class="person-info"><h3>${p.nombre}</h3><span class="dan">${p.grado}</span><p>${p.reseña}</p></div>
+        </article>`);
+    });
+
+    const beltFilters = document.getElementById("beltFilters");
+    const studentGrid = document.getElementById("studentGrid");
+    let filtroActual = "todos";
+
+    function renderFiltros() {
+      beltFilters.innerHTML = `<button class="filter ${filtroActual === "todos" ? "active" : ""}" data-belt="todos">Todos</button>` +
+        cinturones.map(c => `<button class="filter ${filtroActual === c.id ? "active" : ""}" data-belt="${c.id}"><i class="belt-dot" style="background:${c.color}"></i>${c.nombre}</button>`).join("");
+      beltFilters.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+        filtroActual = btn.dataset.belt; renderFiltros(); renderAlumnos();
+      }));
+    }
+    function renderAlumnos() {
+      const lista = filtroActual === "todos" ? alumnosKyu : alumnosKyu.filter(a => a.cinturón === filtroActual);
+      studentGrid.innerHTML = lista.length ? lista.map(a => {
+        const cinturón = cinturones.find(c => c.id === a.cinturón);
+        return `<article class="student-card">
+          <img src="${a.foto}" alt="${a.nombre}" loading="lazy" onerror="this.src='fotos/sin-foto.jpg'">
+          <div class="student-info"><h3>${a.nombre}</h3><p>${a.grado}</p>
+          <span class="belt-label" style="border-left:5px solid ${cinturón ? cinturón.color : '#999'}">${cinturón ? "Cinturón " + cinturón.nombre : a.cinturón}</span></div>
+        </article>`;
+      }).join("") : `<div class="empty">Todavía no hay alumnos registrados en este cinturón.</div>`;
+    }
+    renderFiltros(); renderAlumnos();
+
+    // Próximos torneos
+    const eventsGrid = document.getElementById("eventsGrid");
+    eventsGrid.innerHTML = proximosTorneos.length ? proximosTorneos.map(e => `
+      <article class="event-card"><div class="event-date">${e.fecha}</div><h3>${e.nombre}</h3>
+      <p class="event-meta">📍 ${e.lugar}</p><p class="event-meta">🥋 ${e.categoria}</p><p>${e.detalle}</p></article>`).join("") :
+      `<div class="empty">Próximamente publicaremos nuevas competencias.</div>`;
+
+    // Resultados y medallero
+    const resultsGrid = document.getElementById("resultsGrid");
+    resultsGrid.innerHTML = resultadosTorneos.length ? resultadosTorneos.map(r => `
+      <article class="result-card"><div class="event-date">${r.fecha}</div><h3>${r.evento}</h3>
+      <div class="medals"><span class="medal gold">🥇 Oro: ${r.oro}</span><span class="medal silver">🥈 Plata: ${r.plata}</span><span class="medal bronze">🥉 Bronce: ${r.bronce}</span></div>
+      <p><strong>Deportistas destacados:</strong> ${r.destacados}</p></article>`).join("") :
+      `<div class="empty">Los resultados de nuestros deportistas aparecerán aquí.</div>`;
+
+    // Galería con ampliación (lightbox)
+    const galleryGrid = document.getElementById("galleryGrid");
+    galleryGrid.innerHTML = fotosGaleria.map(f => `
+      <button type="button" class="gallery-photo" data-src="${f.archivo}" aria-label="Ampliar: ${f.descripcion}">
+        <img src="${f.archivo}" alt="${f.descripcion}" loading="lazy" onerror="this.src='fotos/sin-foto.jpg'">
+      </button>`).join("");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    galleryGrid.addEventListener("click", e => {
+      const button = e.target.closest("button[data-src]"); if (!button) return;
+      lightboxImage.src = button.dataset.src; lightbox.classList.add("open");
+    });
+    function closeLightbox(){lightbox.classList.remove("open");lightboxImage.src="";}
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", e => {if(e.target === lightbox) closeLightbox();});
+    document.addEventListener("keydown", e => {if(e.key === "Escape") closeLightbox();});
+
+    // Menú móvil
+    const menuToggle = document.getElementById("menuToggle"), mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => {
+      const open = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    mainNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      mainNav.classList.remove("open"); menuToggle.setAttribute("aria-expanded","false");
+    }));
+
+    // Contacto y año automático
+    document.getElementById("whatsappLink").href = `https://wa.me/${contacto.whatsapp}`;
+    document.getElementById("instagramLink").href = contacto.instagram;
+    document.getElementById("facebookLink").href = contacto.facebook;
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
